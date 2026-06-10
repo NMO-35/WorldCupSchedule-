@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول كأس العالم 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+  :root {
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --card: rgba(20, 20, 20, 0.6);
+    --border: #333333;
+    --gold: #d4af37;
+    --gold2: #c5a017;
+    --green: #00c853;
+    --red: #ff1744;
+    --blue: #1565c0;
+    --text: #f0f0f0;
+    --muted: #888888;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #000000 0%, #111111 50%, #050505 100%);
+    padding: 30px 20px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .wc-logo {
+    width: 90px;
+    height: auto;
+    display: block;
+    margin: 0 auto 12px;
+    filter: drop-shadow(0 0 12px rgba(212,175,55,0.5));
+    animation: pulse-logo 3s ease-in-out infinite;
+  }
+  @keyframes pulse-logo {
+    0%,100% { filter: drop-shadow(0 0 8px rgba(212,175,55,0.4)); }
+    50% { filter: drop-shadow(0 0 18px rgba(212,175,55,0.8)); }
+  }
+
+  .hero h1 {
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(212,175,55,0.3);
+    line-height: 1.3;
+  }
+
+  .hero .sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat .n { font-size: 22px; font-weight: 900; color: var(--gold); }
+  .stat .l { font-size: 11px; color: var(--muted); }
+
+  /* ===== TABS ===== */
+  .tabs-wrap {
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    min-width: max-content;
+    padding: 0 12px;
+  }
+
+  .tab-btn {
+    padding: 12px 18px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ===== MAIN ===== */
+  .main { max-width: 1100px; margin: 0 auto; padding: 20px 12px 50px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ===== DAY BLOCK ===== */
+  .day-block { margin-bottom: 24px; }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, rgba(212,175,55,0.15), transparent);
+    border-right: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 8px;
+  }
+
+  .day-header .day-name { font-weight: 700; font-size: 15px; color: var(--white); }
+  .day-header .day-dates { font-size: 12px; color: var(--muted); }
+  .day-header .match-count {
+    margin-right: auto;
+    background: var(--surface);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  /* ===== MATCH CARD ===== */
+  .matches { display: flex; flex-direction: column; gap: 8px; }
+
+  .match-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .match-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .match-time {
+    text-align: center;
+    min-width: 58px;
+  }
+  .match-time .sa { font-size: 15px; font-weight: 900; color: var(--gold); }
+  .match-time .label { font-size: 10px; color: var(--muted); }
+
+  .match-info {}
+  .match-teams { font-weight: 700; font-size: 14px; color: var(--white); line-height: 1.4; }
+  .match-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .match-meta .group-badge {
+    display: inline-block;
+    background: rgba(212,175,55,0.15);
+    color: var(--gold);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-left: 4px;
+  }
+
+  .match-flag { font-size: 20px; text-align: center; }
+
+  /* Stage badges */
+  .stage-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+  .badge-group { background: rgba(0,200,83,0.15); color: var(--green); border: 1px solid rgba(0,200,83,0.3); }
+  .badge-r32 { background: rgba(33,150,243,0.15); color: #64b5f6; border: 1px solid rgba(33,150,243,0.3); }
+  .badge-r16 { background: rgba(156,39,176,0.15); color: #ce93d8; border: 1px solid rgba(156,39,176,0.3); }
+  .badge-qf { background: rgba(255,152,0,0.15); color: #ffb74d; border: 1px solid rgba(255,152,0,0.3); }
+  .badge-sf { background: rgba(255,87,34,0.15); color: #ff8a65; border: 1px solid rgba(255,87,34,0.3); }
+  .badge-3rd { background: rgba(150,150,150,0.15); color: #b0b0b0; border: 1px solid rgba(150,150,150,0.3); }
+  .badge-final { background: rgba(212,175,55,0.2); color: var(--gold); border: 1px solid var(--gold); }
+
+  /* ===== INFO BOX ===== */
+  .info-box {
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .info-box strong { color: var(--gold); }
+
+  /* ===== KNOCKOUT BRACKET ===== */
+  .ko-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .ko-card:hover { border-color: rgba(212, 175, 55, 0.5); }
+  .ko-card .ko-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ko-card .ko-header .ko-num {
+    background: var(--gold);
+    color: #000;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .ko-card .ko-title { font-weight: 700; font-size: 14px; }
+  .ko-card .ko-date { margin-right: auto; font-size: 12px; color: var(--muted); }
+
+  .ko-matches { display: flex; flex-direction: column; gap: 6px; }
+  .ko-match {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 7px;
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  .ko-match .ko-time { text-align: center; }
+  .ko-match .ko-time .t { font-size: 14px; font-weight: 900; color: var(--gold); }
+  .ko-match .ko-venue { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+  @media(max-width:480px) {
+    .match-card { grid-template-columns: auto 1fr; }
+    .match-flag { display: none; }
+    .match-teams { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img src="https://assets.football-logos.cc/logos/tournaments/1500x1500/fifa-world-cup-2026--white.10e0b37b.png" alt="كأس العالم 2026" class="wc-logo">
+  <h1>جدول كأس العالم 2026</h1>
+  <div class="sub">11 يونيو – 19 يوليو 2026 • الولايات المتحدة، كندا، المكسيك</div>
+  <div class="stats-bar">
+    <div class="stat"><div class="n">48</div><div class="l">منتخباً</div></div>
+    <div class="stat"><div class="n">104</div><div class="l">مباراة</div></div>
+    <div class="stat"><div class="n">16</div><div class="l">ملعباً</div></div>
+    <div class="stat"><div class="n">39</div><div class="l">يوماً</div></div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showSection('group')">دور المجموعات</button>
+    <button class="tab-btn" onclick="showSection('r32')">دور الـ32</button>
+    <button class="tab-btn" onclick="showSection('r16')">دور الـ16</button>
+    <button class="tab-btn" onclick="showSection('qf')">ربع النهائي</button>
+    <button class="tab-btn" onclick="showSection('sf')">نصف النهائي</button>
+    <button class="tab-btn" onclick="showSection('final')">النهائي</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="section active" id="sec-group">
+    <div class="info-box">
+      ⏰ <strong>ملاحظة التوقيت:</strong> توقيت السعودية = توقيت الساحل الشرقي ET + 7 ساعات
+      <br>المجموعات من A إلى L • 48 منتخب • أفضل فريقان من كل مجموعة + أفضل 8 من المركز الثالث يتأهلون
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الخميس</div>
+          <div class="day-dates">11 يونيو 2026 • 25 ذو الحجة 1447</div>
+        </div>
+        <div class="match-count">2 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇲🇽 المكسيك vs جنوب أفريقيا 🇿🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة A</span> إستاديو أزتيكا، مكسيكو سيتي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">05:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇰🇷 كوريا الجنوبية vs التشيك 🇨🇿</div>
+            <div class="match-meta"><span class="group-badge">المجموعة A</span> إستاديو أكرون، زاپوپان<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الجمعة</div>
+          <div class="day-dates">12 يونيو 2026 • 26 ذو الحجة 1447</div>
+        </div>
+        <div class="match-count">2 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇦 كندا vs البوسنة والهرسك 🇧🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة B</span> ملعب BMO، تورنتو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">04:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇺🇸 الولايات المتحدة vs باراغواي 🇵🇾</div>
+            <div class="match-meta"><span class="group-badge">المجموعة D</span> ملعب SoFi، لوس أنجلوس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">السبت</div>
+          <div class="day-dates">13 يونيو 2026 • 27 ذو الحجة 1447</div>
+        </div>
+        <div class="match-count">3 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇶🇦 قطر vs سويسرا 🇨🇭</div>
+            <div class="match-meta"><span class="group-badge">المجموعة B</span> ملعب Levi's، سانتا كلارا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">01:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇧🇷 البرازيل vs المغرب 🇲🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة C</span> ملعب MetLife، نيو جيرسي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">04:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇭🇹 هايتي vs اسكتلندا 🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+            <div class="match-meta"><span class="group-badge">المجموعة C</span> ملعب Gillette، فوكسبورو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الأحد</div>
+          <div class="day-dates">14 يونيو 2026 • 28 ذو الحجة 1447</div>
+        </div>
+        <div class="match-count">5 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">07:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇦🇺 أستراليا vs تركيا 🇹🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة D</span> ملعب BC Place، فانكوفر<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">08:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇩🇪 ألمانيا vs كوراساو 🇨🇼</div>
+            <div class="match-meta"><span class="group-badge">المجموعة E</span> NRG Stadium، هيوستن<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">11:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇳🇱 هولندا vs اليابان 🇯🇵</div>
+            <div class="match-meta"><span class="group-badge">المجموعة F</span> AT&T Stadium، أرلينغتون<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">02:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇮 كوت ديفوار vs الإكوادور 🇪🇨</div>
+            <div class="match-meta"><span class="group-badge">المجموعة E</span> لينكولن فاينانشيال، فيلادلفيا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">05:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇸🇪 السويد vs تونس 🇹🇳</div>
+            <div class="match-meta"><span class="group-badge">المجموعة F</span> إستاديو BBVA، مونتيري<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الاثنين</div>
+          <div class="day-dates">15 يونيو 2026 • 29 ذو الحجة 1447</div>
+        </div>
+        <div class="match-count">4 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">07:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇪🇸 إسبانيا vs الرأس الأخضر 🇨🇻</div>
+            <div class="match-meta"><span class="group-badge">المجموعة H</span> Mercedes-Benz Stadium، أتلانتا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇧🇪 بلجيكا vs مصر 🇪🇬</div>
+            <div class="match-meta"><span class="group-badge">المجموعة G</span> Lumen Field، سياتل<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">01:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇸🇦 السعودية vs أوروغواي 🇺🇾</div>
+            <div class="match-meta"><span class="group-badge">المجموعة H</span> Hard Rock Stadium، ميامي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">04:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇮🇷 إيران vs نيوزيلندا 🇳🇿</div>
+            <div class="match-meta"><span class="group-badge">المجموعة G</span> SoFi Stadium، لوس أنجلوس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الثلاثاء</div>
+          <div class="day-dates">16 يونيو 2026 • 1 محرم 1448</div>
+        </div>
+        <div class="match-count">3 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇫🇷 فرنسا vs السنغال 🇸🇳</div>
+            <div class="match-meta"><span class="group-badge">المجموعة I</span> MetLife Stadium، نيو جيرسي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">01:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇮🇶 العراق vs النرويج 🇳🇴</div>
+            <div class="match-meta"><span class="group-badge">المجموعة I</span> ملعب Gillette، فوكسبورو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">04:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇦🇷 الأرجنتين vs الجزائر 🇩🇿</div>
+            <div class="match-meta"><span class="group-badge">المجموعة J</span> Arrowhead Stadium، كانساس سيتي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الأربعاء</div>
+          <div class="day-dates">17 يونيو 2026 • 2 محرم 1448</div>
+        </div>
+        <div class="match-count">5 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">07:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇦🇹 النمسا vs الأردن 🇯🇴</div>
+            <div class="match-meta"><span class="group-badge">المجموعة J</span> Levi's Stadium، سانتا كلارا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">08:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇵🇹 البرتغال vs الكونغو الديمقراطية 🇨🇩</div>
+            <div class="match-meta"><span class="group-badge">المجموعة K</span> NRG Stadium، هيوستن<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">11:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🏴󠁧󠁢󠁥󠁮󠁧󠁿 إنجلترا vs كرواتيا 🇭🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة L</span> AT&T Stadium، دالاس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">02:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇬🇭 غانا vs بنما 🇵🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة L</span> ملعب BMO، تورنتو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">05:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇺🇿 أوزبكستان vs كولومبيا 🇨🇴</div>
+            <div class="match-meta"><span class="group-badge">المجموعة K</span> إستاديو أزتيكا، مكسيكو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الخميس</div>
+          <div class="day-dates">18 يونيو 2026 • 3 محرم 1448</div>
+        </div>
+        <div class="match-count">4 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">07:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇿 التشيك vs جنوب أفريقيا 🇿🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة A</span> Mercedes-Benz Stadium، أتلانتا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇭 سويسرا vs البوسنة والهرسك 🇧🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة B</span> SoFi Stadium، لوس أنجلوس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">01:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇦 كندا vs قطر 🇶🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة B</span> BC Place، فانكوفر<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">04:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇲🇽 المكسيك vs كوريا الجنوبية 🇰🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة A</span> إستاديو أكرون، زاپوپان<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الجمعة</div>
+          <div class="day-dates">19 يونيو 2026 • 4 محرم 1448</div>
+        </div>
+        <div class="match-count">4 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇺🇸 الولايات المتحدة vs أستراليا 🇦🇺</div>
+            <div class="match-meta"><span class="group-badge">المجموعة D</span> Lumen Field، سياتل<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">01:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🏴󠁧󠁢󠁳󠁣󠁴󠁿 اسكتلندا vs المغرب 🇲🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة C</span> ملعب Gillette، فوكسبورو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">03:30ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇧🇷 البرازيل vs هايتي 🇭🇹</div>
+            <div class="match-meta"><span class="group-badge">المجموعة C</span> لينكولن فاينانشيال، فيلادلفيا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">06:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇹🇷 تركيا vs باراغواي 🇵🇾</div>
+            <div class="match-meta"><span class="group-badge">المجموعة D</span> Levi's Stadium، سانتا كلارا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">السبت</div>
+          <div class="day-dates">20 يونيو 2026 • 5 محرم 1448</div>
+        </div>
+        <div class="match-count">3 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">08:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇳🇱 هولندا vs السويد 🇸🇪</div>
+            <div class="match-meta"><span class="group-badge">المجموعة F</span> NRG Stadium، هيوستن<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">11:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇩🇪 ألمانيا vs كوت ديفوار 🇨🇮</div>
+            <div class="match-meta"><span class="group-badge">المجموعة E</span> ملعب BMO، تورنتو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">03:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇪🇨 الإكوادور vs كوراساو 🇨🇼</div>
+            <div class="match-meta"><span class="group-badge">المجموعة E</span> Arrowhead Stadium، كانساس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الأحد</div>
+          <div class="day-dates">21 يونيو 2026 • 6 محرم 1448</div>
+        </div>
+        <div class="match-count">5 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">07:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇹🇳 تونس vs اليابان 🇯🇵</div>
+            <div class="match-meta"><span class="group-badge">المجموعة F</span> إستاديو BBVA، مونتيري<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">07:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇪🇸 إسبانيا vs السعودية 🇸🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة H</span> Mercedes-Benz Stadium، أتلانتا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇧🇪 بلجيكا vs إيران 🇮🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة G</span> SoFi Stadium، لوس أنجلوس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">01:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇺🇾 أوروغواي vs الرأس الأخضر 🇨🇻</div>
+            <div class="match-meta"><span class="group-badge">المجموعة H</span> Hard Rock Stadium، ميامي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">04:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇳🇿 نيوزيلندا vs مصر 🇪🇬</div>
+            <div class="match-meta"><span class="group-badge">المجموعة G</span> BC Place، فانكوفر<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الاثنين</div>
+          <div class="day-dates">22 يونيو 2026 • 7 محرم 1448</div>
+        </div>
+        <div class="match-count">4 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">08:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇦🇷 الأرجنتين vs النمسا 🇦🇹</div>
+            <div class="match-meta"><span class="group-badge">المجموعة J</span> AT&T Stadium، دالاس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">12:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇫🇷 فرنسا vs العراق 🇮🇶</div>
+            <div class="match-meta"><span class="group-badge">المجموعة I</span> لينكولن فاينانشيال، فيلادلفيا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">03:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇳🇴 النرويج vs السنغال 🇸🇳</div>
+            <div class="match-meta"><span class="group-badge">المجموعة I</span> MetLife Stadium، نيو جيرسي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">06:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇯🇴 الأردن vs الجزائر 🇩🇿</div>
+            <div class="match-meta"><span class="group-badge">المجموعة J</span> Levi's Stadium، سانتا كلارا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الثلاثاء</div>
+          <div class="day-dates">23 يونيو 2026 • 8 محرم 1448</div>
+        </div>
+        <div class="match-count">4 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">08:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇵🇹 البرتغال vs أوزبكستان 🇺🇿</div>
+            <div class="match-meta"><span class="group-badge">المجموعة K</span> NRG Stadium، هيوستن<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">11:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🏴󠁧󠁢󠁥󠁮󠁧󠁿 إنجلترا vs غانا 🇬🇭</div>
+            <div class="match-meta"><span class="group-badge">المجموعة L</span> ملعب Gillette، فوكسبورو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">02:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇵🇦 بنما vs كرواتيا 🇭🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة L</span> ملعب BMO، تورنتو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">05:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇴 كولومبيا vs الكونغو الديمقراطية 🇨🇩</div>
+            <div class="match-meta"><span class="group-badge">المجموعة K</span> إستاديو أكرون، زاپوپان<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الأربعاء • الجولة الأخيرة</div>
+          <div class="day-dates">24 يونيو 2026 • 9 محرم 1448</div>
+        </div>
+        <div class="match-count">6 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇭 سويسرا vs كندا 🇨🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة B</span> BC Place، فانكوفر<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇧🇦 البوسنة vs قطر 🇶🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة B</span> Lumen Field، سياتل<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">01:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🏴󠁧󠁢󠁳󠁣󠁴󠁿 اسكتلندا vs البرازيل 🇧🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة C</span> Hard Rock Stadium، ميامي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">01:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇲🇦 المغرب vs هايتي 🇭🇹</div>
+            <div class="match-meta"><span class="group-badge">المجموعة C</span> Mercedes-Benz Stadium، أتلانتا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">04:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇿 التشيك vs المكسيك 🇲🇽</div>
+            <div class="match-meta"><span class="group-badge">المجموعة A</span> إستاديو أزتيكا، مكسيكو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">04:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇿🇦 جنوب أفريقيا vs كوريا الجنوبية 🇰🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة A</span> إستاديو BBVA، مونتيري<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الخميس • الجولة الأخيرة</div>
+          <div class="day-dates">25 يونيو 2026 • 10 محرم 1448</div>
+        </div>
+        <div class="match-count">6 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">11:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇼 كوراساو vs كوت ديفوار 🇨🇮</div>
+            <div class="match-meta"><span class="group-badge">المجموعة E</span> لينكولن فاينانشيال، فيلادلفيا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">11:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇪🇨 الإكوادور vs ألمانيا 🇩🇪</div>
+            <div class="match-meta"><span class="group-badge">المجموعة E</span> MetLife Stadium، نيو جيرسي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">02:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇯🇵 اليابان vs السويد 🇸🇪</div>
+            <div class="match-meta"><span class="group-badge">المجموعة F</span> AT&T Stadium، دالاس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">02:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇹🇳 تونس vs هولندا 🇳🇱</div>
+            <div class="match-meta"><span class="group-badge">المجموعة F</span> Arrowhead Stadium، كانساس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">05:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇹🇷 تركيا vs الولايات المتحدة 🇺🇸</div>
+            <div class="match-meta"><span class="group-badge">المجموعة D</span> SoFi Stadium، لوس أنجلوس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">05:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇵🇾 باراغواي vs أستراليا 🇦🇺</div>
+            <div class="match-meta"><span class="group-badge">المجموعة D</span> Levi's Stadium، سانتا كلارا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">الجمعة • الجولة الأخيرة</div>
+          <div class="day-dates">26 يونيو 2026 • 11 محرم 1448</div>
+        </div>
+        <div class="match-count">6 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇳🇴 النرويج vs فرنسا 🇫🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة I</span> ملعب Gillette، فوكسبورو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">10:00م</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇸🇳 السنغال vs العراق 🇮🇶</div>
+            <div class="match-meta"><span class="group-badge">المجموعة I</span> ملعب BMO، تورنتو<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">03:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇻 الرأس الأخضر vs السعودية 🇸🇦</div>
+            <div class="match-meta"><span class="group-badge">المجموعة H</span> NRG Stadium، هيوستن<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">03:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇺🇾 أوروغواي vs إسبانيا 🇪🇸</div>
+            <div class="match-meta"><span class="group-badge">المجموعة H</span> إستاديو أكرون، زاپوپان<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">06:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇪🇬 مصر vs إيران 🇮🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة G</span> Lumen Field، سياتل<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">06:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇳🇿 نيوزيلندا vs بلجيكا 🇧🇪</div>
+            <div class="match-meta"><span class="group-badge">المجموعة G</span> BC Place، فانكوفر<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-header">
+        <div>
+          <div class="day-name">السبت • الجولة الأخيرة</div>
+          <div class="day-dates">27 يونيو 2026 • 12 محرم 1448</div>
+        </div>
+        <div class="match-count">6 مباريات</div>
+      </div>
+      <div class="matches">
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">12:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇵🇦 بنما vs إنجلترا 🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+            <div class="match-meta"><span class="group-badge">المجموعة L</span> MetLife Stadium، نيو جيرسي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">12:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇭🇷 كرواتيا vs غانا 🇬🇭</div>
+            <div class="match-meta"><span class="group-badge">المجموعة L</span> لينكولن فاينانشيال، فيلادلفيا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">02:30ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇴 كولومبيا vs البرتغال 🇵🇹</div>
+            <div class="match-meta"><span class="group-badge">المجموعة K</span> Hard Rock Stadium، ميامي<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">02:30ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇨🇩 الكونغو الديمقراطية vs أوزبكستان 🇺🇿</div>
+            <div class="match-meta"><span class="group-badge">المجموعة K</span> Mercedes-Benz Stadium، أتلانتا<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">05:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇩🇿 الجزائر vs النمسا 🇦🇹</div>
+            <div class="match-meta"><span class="group-badge">المجموعة J</span> Arrowhead Stadium، كانساس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+        <div class="match-card">
+          <div class="match-time">
+            <div class="sa">05:00ص</div>
+            <div class="label">السعودية</div>
+          </div>
+          <div class="match-info">
+            <div class="match-teams">🇯🇴 الأردن vs الأرجنتين 🇦🇷</div>
+            <div class="match-meta"><span class="group-badge">المجموعة J</span> AT&T Stadium، دالاس<span class="stage-badge badge-group">مجموعة</span></div>
+          </div>
+          <div class="match-flag">⚽</div>
+        </div>
+      </div>
+    </div>
+
+  </div><div class="section" id="sec-r32">
+    <div class="info-box">
+      🆕 <strong>دور الـ32 — جديد في تاريخ كأس العالم!</strong> أول مرة في التاريخ. 32 فريقاً (أفضل 2 من كل مجموعة + أفضل 8 من المركز الثالث). الخسارة = الوداع.
+      <br>📅 28 يونيو – 3 يوليو 2026 • 13 محرم – 18 محرم 1448
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م73</span><span class="ko-title">الأحد 28 يونيو / 13 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">10:00م</div><div class="j">توقيت السعودية</div></div>
+          <div><div class="ko-teams">🏆 وصيف المجموعة A vs وصيف المجموعة B<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">SoFi Stadium، لوس أنجلوس</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م74/75/76</span><span class="ko-title">الاثنين 29 يونيو / 14 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">08:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة C vs وصيف المجموعة F<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">NRG Stadium، هيوستن</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">11:30م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة E vs أفضل ثالث (A/B/C/D/F)<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">ملعب Gillette، فوكسبورو</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">04:00ص</div><div class="j">🇸🇦 +30 يونيو</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة F vs وصيف المجموعة C<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">إستاديو BBVA، مونتيري</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م77/78/79</span><span class="ko-title">الثلاثاء 30 يونيو / 15 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">08:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 وصيف المجموعة E vs وصيف المجموعة I<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">AT&T Stadium، دالاس</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">12:00ص</div><div class="j">🇸🇦 +1 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة I vs أفضل ثالث (C/D/F/G/H)<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">MetLife Stadium، نيو جيرسي</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">04:00ص</div><div class="j">🇸🇦 +1 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة A vs أفضل ثالث (C/E/F/H/I)<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">إستاديو أزتيكا، مكسيكو</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م80/81/82</span><span class="ko-title">الأربعاء 1 يوليو / 16 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">07:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة L vs أفضل ثالث (E/H/I/J/K)<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">Mercedes-Benz Stadium، أتلانتا</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">11:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة G vs أفضل ثالث (A/E/H/I/J)<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">Lumen Field، سياتل</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">03:00ص</div><div class="j">🇸🇦 +2 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة D vs أفضل ثالث (B/E/F/I/J)<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">Levi's Stadium، سانتا كلارا</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م83/84/85</span><span class="ko-title">الخميس 2 يوليو / 17 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">10:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة H vs وصيف المجموعة J<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">SoFi Stadium، لوس أنجلوس</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">02:00ص</div><div class="j">🇸🇦 +3 يوليو</div></div>
+          <div><div class="ko-teams">🏆 وصيف المجموعة K vs وصيف المجموعة L<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">ملعب BMO، تورنتو</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">06:00ص</div><div class="j">🇸🇦 +3 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة B vs أفضل ثالث (E/F/G/I/J)<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">BC Place، فانكوفر</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م86/87/88</span><span class="ko-title">الجمعة 3 يوليو / 18 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">09:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 وصيف المجموعة D vs وصيف المجموعة G<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">AT&T Stadium، دالاس</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">01:00ص</div><div class="j">🇸🇦 +4 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة J vs وصيف المجموعة H<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">Hard Rock Stadium، ميامي</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">04:30ص</div><div class="j">🇸🇦 +4 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز المجموعة K vs أفضل ثالث (D/E/I/J/L)<span class="stage-badge badge-r32">دور 32</span></div><div class="ko-venue">Arrowhead Stadium، كانساس</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-r16">
+    <div class="info-box">
+      🔥 <strong>دور الـ16</strong> — 16 فريقاً تتنافس على 8 أماكن في ربع النهائي
+      <br>📅 4–7 يوليو 2026 • 19–22 محرم 1448
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م89/90</span><span class="ko-title">السبت 4 يوليو / 19 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">08:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م73 vs فائز م75<span class="stage-badge badge-r16">دور 16</span></div><div class="ko-venue">NRG Stadium، هيوستن</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">12:00ص</div><div class="j">🇸🇦 +5 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز م74 vs فائز م77<span class="stage-badge badge-r16">دور 16</span></div><div class="ko-venue">لينكولن فاينانشيال، فيلادلفيا</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م91/92</span><span class="ko-title">الأحد 5 يوليو / 20 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">11:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م76 vs فائز م78<span class="stage-badge badge-r16">دور 16</span></div><div class="ko-venue">MetLife Stadium، نيو جيرسي</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">03:00ص</div><div class="j">🇸🇦 +6 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز م79 vs فائز م80<span class="stage-badge badge-r16">دور 16</span></div><div class="ko-venue">إستاديو أزتيكا، مكسيكو</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م93/94</span><span class="ko-title">الاثنين 6 يوليو / 21 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">10:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م83 vs فائز م84<span class="stage-badge badge-r16">دور 16</span></div><div class="ko-venue">AT&T Stadium، دالاس</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">03:00ص</div><div class="j">🇸🇦 +7 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز م81 vs فائز م82<span class="stage-badge badge-r16">دور 16</span></div><div class="ko-venue">Lumen Field، سياتل</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م95/96</span><span class="ko-title">الثلاثاء 7 يوليو / 22 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">07:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م86 vs فائز م88<span class="stage-badge badge-r16">دور 16</span></div><div class="ko-venue">Mercedes-Benz Stadium، أتلانتا</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">11:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م85 vs فائز م87<span class="stage-badge badge-r16">دور 16</span></div><div class="ko-venue">BC Place، فانكوفر</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-qf">
+    <div class="info-box">
+      ⚡ <strong>ربع النهائي</strong> — 8 فرق، 4 مباريات فقط تحدد من يصل لنصف النهائي
+      <br>📅 9–11 يوليو 2026 • 24–26 محرم 1448
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م97</span><span class="ko-title">الخميس 9 يوليو / 24 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">11:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م89 vs فائز م90<span class="stage-badge badge-qf">ربع نهائي</span></div><div class="ko-venue">ملعب Gillette، فوكسبورو</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م98</span><span class="ko-title">الجمعة 10 يوليو / 25 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">10:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م93 vs فائز م94<span class="stage-badge badge-qf">ربع نهائي</span></div><div class="ko-venue">SoFi Stadium، لوس أنجلوس</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م99/100</span><span class="ko-title">السبت 11 يوليو / 26 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">12:00ص</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م91 vs فائز م92<span class="stage-badge badge-qf">ربع نهائي</span></div><div class="ko-venue">Hard Rock Stadium، ميامي</div></div>
+        </div>
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">04:00ص</div><div class="j">🇸🇦 +12 يوليو</div></div>
+          <div><div class="ko-teams">🏆 فائز م95 vs فائز م96<span class="stage-badge badge-qf">ربع نهائي</span></div><div class="ko-venue">Arrowhead Stadium، كانساس</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-sf">
+    <div class="info-box">
+      🌟 <strong>نصف النهائي</strong> — أربعة فرق تتنافس على مقعدين في النهائي الأسطوري
+      <br>📅 14–15 يوليو 2026 • 29–30 محرم 1448
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م101</span><span class="ko-title">الثلاثاء 14 يوليو / 29 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">10:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م97 vs فائز م98<span class="stage-badge badge-sf">نصف نهائي</span></div><div class="ko-venue">AT&T Stadium، دالاس</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م102</span><span class="ko-title">الأربعاء 15 يوليو / 30 محرم 1448</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">10:00م</div><div class="j">🇸🇦</div></div>
+          <div><div class="ko-teams">🏆 فائز م99 vs فائز م100<span class="stage-badge badge-sf">نصف نهائي</span></div><div class="ko-venue">Mercedes-Benz Stadium، أتلانتا</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ko-card">
+      <div class="ko-header"><span class="ko-num">م103</span><span class="ko-title">السبت 18 يوليو / 3 صفر 1448 • نهائي المركز الثالث</span></div>
+      <div class="ko-matches">
+        <div class="ko-match">
+          <div class="ko-time"><div class="t">12:00ص</div><div class="j">🇸🇦 +19 يوليو</div></div>
+          <div><div class="ko-teams">🥉 خاسر م101 vs خاسر م102<span class="stage-badge badge-3rd">المركز 3</span></div><div class="ko-venue">Hard Rock Stadium، ميامي</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-final">
+    <div class="info-box" style="background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(10,10,10,0.8));border-color:rgba(212,175,55,0.5);text-align:center;">
+      🏆 <strong style="color:var(--gold);font-size:16px;">النهائي الأسطوري</strong><br>
+      الأحد 19 يوليو 2026 | 4 صفر 1448<br>
+      MetLife Stadium، نيوجيرسي / نيويورك<br>
+      سعة 82,500 مقعد
+    </div>
+    <div class="ko-card" style="border-color:rgba(212,175,55,0.5);background:linear-gradient(135deg,rgba(212,175,55,0.08),var(--card));">
+      <div class="ko-header" style="border-bottom-color:rgba(212,175,55,0.3);">
+        <span class="ko-num" style="font-size:14px;">🏆</span>
+        <span class="ko-title" style="color:var(--gold);font-size:16px;">نهائي كأس العالم 2026</span>
+        <span class="ko-date">الأحد 19 يوليو / 4 صفر 1448</span>
+      </div>
+      <div class="ko-matches">
+        <div class="ko-match" style="border-color:rgba(212,175,55,0.3);background:rgba(212,175,55,0.06);">
+          <div class="ko-time">
+            <div class="t" style="font-size:20px;">10:00م</div>
+            <div class="j" style="font-size:13px;">توقيت السعودية</div>
+          </div>
+          <div>
+            <div class="ko-teams" style="font-size:16px;color:var(--gold);">🏆 فائز م101 vs فائز م102<span class="stage-badge badge-final">النهائي</span></div>
+            <div class="ko-venue" style="font-size:13px;">MetLife Stadium • New York / New Jersey</div>
+            <div class="ko-venue" style="color:var(--muted);font-size:11px;margin-top:4px;">أول نهائي في تاريخ كأس العالم يتضمن عرضاً موسيقياً في الاستراحة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:30px;padding:20px;color:var(--muted);font-size:13px;line-height:2;">
+      <div style="font-size:32px;margin-bottom:10px;">🌍⚽🏆</div>
+      <div>كأس العالم 2026 • أكبر نسخة في التاريخ</div>
+      <div>48 منتخب • 104 مباريات • 16 ملعباً • 3 دول</div>
+      <div style="color:var(--gold);margin-top:8px;">الولايات المتحدة 🇺🇸 • كندا 🇨🇦 • المكسيك 🇲🇽</div>
+    </div>
+  </div>
+
+</div><script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+<div style="text-align:center;padding:18px 10px 28px;background:var(--surface);border-top:1px solid var(--border);font-family:Cairo,sans-serif;font-size:13px;color:var(--muted);">⚙️ تصميم وبرمجة وتطوير <span style="color:var(--gold);font-weight:900;font-size:15px;">NMO</span> • جميع الحقوق محفوظة © 2026</div>
+</body>
+</html>
